@@ -4,6 +4,9 @@
 2. Increase version number in `build.gradle`
 3. Run `./gradlew publish`
 4. At https://s01.oss.sonatype.org/#stagingRepositories click `Close`, `Refresh`, wait a few minutes, `Release`.
+5. Increase version number in README.md.
+6. Similarly modify and release the Android version.
+7. Update the library version number in the two sample projects.
 
 # Generate the gray map
 
