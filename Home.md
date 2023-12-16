@@ -1,6 +1,9 @@
-# Build
+# Release procedure
 
-Run `./gradlew build`, or `./build.sh` if you modified anything in the `data` folder.
+1. Run `./gradlew build`, or `./build.sh` if you modified anything in the `data` folder. If it finishes successfully, it means that the unit tests are passing.
+2. Increase version number in `build.gradle`
+3. Run `./gradlew publish`
+4. At https://s01.oss.sonatype.org/#stagingRepositories click `Close`, `Refresh`, wait a few minutes, `Release`.
 
 # Generate the gray map
 
@@ -20,9 +23,3 @@ Source image: https://commons.wikimedia.org/wiki/File:Internationalwaters.png Kv
 Projection: https://en.wikipedia.org/wiki/Equirectangular_projection with phi0=0 and lambda0=0
 
 Useful maps: https://farm8.staticflickr.com/7292/10134658063_fca4fc3da2_o.jpg https://i.imgur.com/lzm0fWN.png
-
-# Release procedure
-
-1. Increase version number in `build.gradle`
-2. Run `./gradlew publish`
-3. At https://s01.oss.sonatype.org/#stagingRepositories click `Close`, `Refresh`, wait a few minutes, `Release`.
