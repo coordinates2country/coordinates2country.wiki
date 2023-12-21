@@ -1,7 +1,7 @@
 # Release procedure
 
 1. Run `./gradlew build`, or `./build.sh` if you modified anything in the `data` folder. If it finishes successfully, it means that the unit tests are passing.
-2. Increase version number in `build.gradle` and `run.sh`
+2. Increase version number in `build.gradle`, `run.sh`, `README.md`.
 3. Run `./gradlew publish`
 4. At https://s01.oss.sonatype.org/#stagingRepositories click `Close`, `Refresh`, wait a few minutes, `Release`.
 5. Increase version number in README.md.
