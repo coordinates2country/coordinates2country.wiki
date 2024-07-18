@@ -12,7 +12,8 @@
 
 - Open countries.xcf in Gimp
 - Image > Duplicate
-- Colors > Components > Extract component > RGB Red
+- Colors > Components > Extract component
+- Select `RGB Red`
 - File > Export As
 - Filename: data/countries-8bitgray.png
 - Export > 8bpc GRAY 
