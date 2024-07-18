@@ -29,3 +29,5 @@ Source image: https://commons.wikimedia.org/wiki/File:Internationalwaters.png Kv
 Projection: https://en.wikipedia.org/wiki/Equirectangular_projection with phi0=0 and lambda0=0
 
 Useful maps: https://farm8.staticflickr.com/7292/10134658063_fca4fc3da2_o.jpg https://i.imgur.com/lzm0fWN.png
+
+Publishing an Android/Kotlin library to maven-central: https://mrcurious.medium.com/publishing-your-android-kotlin-library-to-maven-central-in-2021-df263a4f2cbc
