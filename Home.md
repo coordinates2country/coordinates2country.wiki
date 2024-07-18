@@ -16,7 +16,9 @@
 - Select component `RGB Red`
 - File > Export As
 - Filename: data/countries-8bitgray.png
-- Export > 8bpc GRAY 
+- Click the `Export` button
+- Select `8bpc GRAY`, disable all checkboxes, set the compression level to the highest possible (9)
+- Click the `Export` button
 
 When modifying the map, you can modify colors to see better, as long as you keep the RGB red component.
 
