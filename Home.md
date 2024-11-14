@@ -1,10 +1,13 @@
-Good news: developers do not need to read this. These instructions are mainly intended for the maintainer (currently Nicolas Raoul), and possibly volunteers. For instructions on how to use this library in your software, see the project's homepage.
+Good news: developers do not need to read this. These instructions are mainly intended for the maintainer (currently Nicolas Raoul) and for contributors. For instructions on how to use this library in your software, see the project's homepage.
 
+# How to build the library
 
-# Generate the gray map
+1. In case you modified `countries.xcf`, generate the gray map as described in the section below.
+2. Run `./gradlew build` or `./build.sh`. If it finishes successfully, it means that the unit tests are passing.
 
+# How to generate the gray map
 
-- Open countries.xcf in Gimp
+- Open `countries.xcf` in Gimp
 - Image > Duplicate
 - Colors > Components > Extract component
 - Select component `RGB Red`
@@ -16,19 +19,7 @@ Good news: developers do not need to read this. These instructions are mainly in
 
 When modifying the map, you can modify colors to see better, as long as you keep the RGB red component.
 
-
-# Info
-
-
-Source image: https://commons.wikimedia.org/wiki/File:Internationalwaters.png Kvasir Creative Commons Attribution-Share Alike 3.0 Unported, 2.5 Generic, 2.0 Generic and 1.0 Generic license.
-
-Projection: https://en.wikipedia.org/wiki/Equirectangular_projection with phi0=0 and lambda0=0
-
-Useful maps: https://farm8.staticflickr.com/7292/10134658063_fca4fc3da2_o.jpg https://i.imgur.com/lzm0fWN.png
-
-
 # Release procedure
-
 
 1. If you do not yet have a GPG key or lost it, create one:
 
@@ -53,10 +44,17 @@ ossrhTokenPassword=...
 ```
 The OSSRH token and password can be retrieved (or even reset) by me at https://s01.oss.sonatype.org (click on username in the top right, click `Profile`, select `User Token` in the dropdown, click `Access User Token`).
 
-3. If you modified anything in the `data` folder, generate the gray map as described in the section above, then run `./gradlew build` or `./build.sh`. If it finishes successfully, it means that the unit tests are passing.
+3. Build per the instructions above.
 4. Increase version number in `build.gradle`, `run.sh`, `README.md`.
 5. Run `./gradlew publish`.
 6. At https://s01.oss.sonatype.org/#stagingRepositories there will be a new item in open state. click `Close`, click `Refresh`, wait a few minutes, click `Release`.
 7. Similarly modify and release the Android version.
 8. Update the library version number in the two sample projects.
 
+# Info
+
+Source image: https://commons.wikimedia.org/wiki/File:Internationalwaters.png Kvasir Creative Commons Attribution-Share Alike 3.0 Unported, 2.5 Generic, 2.0 Generic and 1.0 Generic license.
+
+Projection: https://en.wikipedia.org/wiki/Equirectangular_projection with phi0=0 and lambda0=0
+
+Useful maps: https://farm8.staticflickr.com/7292/10134658063_fca4fc3da2_o.jpg https://i.imgur.com/lzm0fWN.png
