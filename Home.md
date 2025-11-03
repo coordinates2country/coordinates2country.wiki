@@ -61,7 +61,7 @@ cd ~/.m2/repository
 zip -r ~/coordinates2country.zip io/github/coordinates2country/coordinates2country/1.10/
 ```
 
-6. At https://s01.oss.sonatype.org/#stagingRepositories there will be a new item, which will get validated in a few seconds. Once validated click `Publish`. Within 10 minutes it should become `Published`.
+6. At https://central.sonatype.com/publishing there will be a new item, which will get validated in a few seconds. Once validated click `Publish`. Within 10 minutes it should become `Published`.
 7. Similarly modify and release the Android version.
 8. Update the library version number in the two sample projects.
 
