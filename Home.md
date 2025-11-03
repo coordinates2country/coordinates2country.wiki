@@ -45,7 +45,7 @@ centralPassword=... (password of that token) ...
 
 3. Build per the instructions above.
 4. Increase version number in `build.gradle`, `run.sh`, `README.md`.
-5. Run these commands (with the correct version string):
+5. Run the commands below, with the correct version string (_OSSRH was deprecated but no official Gradle plugin is ready yet according to https://central.sonatype.org/publish/publish-portal-gradle/ so the release procedure is very tedious currently_):
 
 ```
 ./gradlew clean build publishToMavenLocal -Pchecksum=true
