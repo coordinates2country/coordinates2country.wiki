@@ -39,15 +39,29 @@ Wait until reflected by `gpg --keyserver hkp://keyserver.ubuntu.com --search-key
 signing.keyId=<... the last 8 digits of the key displayed by gpg --list-keys ...>
 signing.password=<... the GPG password you chose ...>
 signing.secretKeyRingFile=/Users/nicolasraoul/.gnupg/secring.gpg
-ossrhToken=...
-ossrhTokenPassword=...
+centralUsername=... (actually the name of a token generated at https://central.sonatype.com/usertoken) ...
+centralPassword=... (password of that token) ...
 ```
-The OSSRH token and password can be retrieved (or even reset) by me at https://s01.oss.sonatype.org (click on username in the top right, click `Profile`, select `User Token` in the dropdown, click `Access User Token`).
 
 3. Build per the instructions above.
 4. Increase version number in `build.gradle`, `run.sh`, `README.md`.
-5. Run `./gradlew publish`.
-6. At https://s01.oss.sonatype.org/#stagingRepositories there will be a new item in open state. click `Close`, click `Refresh`, wait a few minutes, click `Release`.
+5. Run these commands (with the correct version string):
+
+```
+./gradlew clean build publishToMavenLocal -Pchecksum=true
+
+cd ~/.m2/repository/io/github/coordinates2country/coordinates2country/1.10
+
+for file in *.jar *.pom *.module; do \
+  [ -f "$file" ] && md5sum "$file" | awk '{print $1}' > "$file.md5" && \
+  sha1sum "$file" | awk '{print $1}' > "$file.sha1"; \
+done
+
+cd ~/.m2/repository
+zip -r ~/coordinates2country.zip io/github/coordinates2country/coordinates2country/1.10/
+```
+
+6. At https://s01.oss.sonatype.org/#stagingRepositories there will be a new item, which will get validated in a few seconds. Once validated click `Publish`. Within 10 minutes it should become `Published`.
 7. Similarly modify and release the Android version.
 8. Update the library version number in the two sample projects.
 
